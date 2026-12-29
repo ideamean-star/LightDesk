@@ -1,18 +1,24 @@
 # 轻控
 
-通过 iPhone 在局域网或外网连接获授权的 Mac。内网直连使用 macOS 屏幕共享。外网连接需要安装轻控助手并添加一个可信中继。公开版不预设任何中继地址。
+用 iPhone 连接自己的 Mac。根据两台设备所在的网络选择一种方式。
 
-[产品主页 · 观看 18 秒操作演示](https://ideamean-star.github.io/LightDesk/)
+[产品主页与 18 秒演示](https://ideamean-star.github.io/LightDesk/) · [选择连接方式](https://ideamean-star.github.io/LightDesk/guide.html) · [技术支持](https://ideamean-star.github.io/LightDesk/support.html) · [隐私政策](https://ideamean-star.github.io/LightDesk/privacy.html) · [用户协议](https://ideamean-star.github.io/LightDesk/terms.html)
 
-- [客户端使用教程](https://ideamean-star.github.io/LightDesk/guide.html)
-- [自建中继与一键部署](https://ideamean-star.github.io/LightDesk/relay.html)
-- [技术支持](https://ideamean-star.github.io/LightDesk/support.html)
-- [隐私政策](https://ideamean-star.github.io/LightDesk/privacy.html)
-- [用户协议](https://ideamean-star.github.io/LightDesk/terms.html)
+## 内网直连 · 同一局域网
 
-## 轻控助手 1.9.4
+**无需安装轻控助手，无需部署中继，也无需扫码。** [内网直连教程 →](https://ideamean-star.github.io/LightDesk/lan.html)
 
-[下载 Mac 独立安装包](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256) · [远程连接步骤](https://ideamean-star.github.io/LightDesk/guide.html#wan)
+1. iPhone 与 Mac 接入同一局域网。在 Mac 打开「系统设置 → 通用 → 共享 → 屏幕共享」，允许你的账户访问。
+2. 手机打开轻控，点「添加设备 → 内网」，允许访问本地网络。自动扫描或手动输入 Mac 的局域网 IP。
+3. 填写 Mac 账户名和登录密码，点「连接」。下次在同一局域网点首页标有「内网」的设备即可。
+
+## 外网连接 · 4G、5G 或异地 Wi-Fi
+
+**需要轻控助手和可信中继。** 公开版不预设中继地址。已有中继时向管理员索取公网 IPv4 和公钥。没有中继时，请先阅读[一键部署指南](https://ideamean-star.github.io/LightDesk/relay.html)。
+
+### Mac 轻控助手 1.9.4
+
+[下载 Mac 独立安装包](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256) · [远程连接步骤](https://ideamean-star.github.io/LightDesk/wan.html)
 
 适用于 Apple 芯片、macOS 14 及以上。测试版使用 Apple Development 签名，尚未公证，macOS 可能阻止启动。下载 ZIP 和校验文件，在同一目录运行 `shasum -a 256 -c LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256`。
 
@@ -24,7 +30,7 @@
 
 锁屏连接需提前开启 Mac 的「系统设置 → 通用 → 共享 → 屏幕共享」，并允许对应用户访问。请勿将屏幕共享端口直接开放到公网。
 
-## Linux 中继 1.0
+### 自建 Linux 中继 1.0（已有中继可跳过）
 
 [Linux AMD64 与 ARM64 发行包](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256)
 

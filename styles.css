@@ -32,3 +32,16 @@ code{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
 footer{font-size:14px;padding-block:22px 38px;border-top:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 @media(max-width:650px){nav strong{width:100%}nav{font-size:14px;gap:5px 14px}nav,main,footer{padding-inline:18px}main{padding-top:28px}body{font-size:16px}h2{font-size:20px}}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 24px}
+.path{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px 24px;text-decoration:none;color:var(--ink);box-shadow:0 8px 30px #17265308}
+.path span{font-weight:600;font-size:14px}
+.path h2{margin:12px 0;font-size:28px}
+.path p{flex:1;color:var(--muted);font-size:16px;margin-bottom:22px}
+.path strong{color:var(--ink);font-weight:600}
+.path b{font-size:16px}
+.path span,.path b{color:var(--accent)}
+.path:hover{border-color:var(--accent)}
+.local{--accent:#08766b}.remote{--accent:var(--blue)}
+.fine{color:var(--muted);font-size:14px;margin:26px 0 16px}
+@media(prefers-color-scheme:dark){.local{--accent:#62dfce}}
+@media(max-width:680px){.paths{grid-template-columns:1fr;gap:14px}.path{padding:18px 20px}.path h2{margin:6px 0;font-size:24px}.path p{margin:0 0 10px}}
