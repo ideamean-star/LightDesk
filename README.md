@@ -21,7 +21,7 @@
 
 ### 下载与设置
 
-**[Mac 助手 1.9.4 ↓](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip)** · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256) · [部署中继 →](https://ideamean-star.github.io/LightDesk/relay.html#install)
+**[Mac 助手 1.9.7 ↓](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip)** · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip.sha256) · [部署中继 →](https://ideamean-star.github.io/LightDesk/relay.html#install)
 
 仅外网需要助手和中继，已有可信中继可直接添加。助手适用于 Apple 芯片、macOS 14 及以上版本。测试版使用开发签名，尚未通过 Apple 公证，macOS 可能阻止打开。
 
@@ -39,26 +39,32 @@
 <details>
 <summary><strong>外网连接</strong>　出门前绑定手机</summary>
 
-公开版不预设中继地址。请向可信中继的管理员索取公网 IPv4 和公钥。没有中继时，可按[部署指南](https://ideamean-star.github.io/LightDesk/relay.html)自建。
+公开版不预设中继地址。请向可信中继的管理员索取公网 IPv4、端口号和公钥。没有中继时，可按[部署指南](https://ideamean-star.github.io/LightDesk/relay.html)自建。
 
-助手测试版使用 Apple Development 签名。下载上方的 ZIP 和 SHA-256 校验文件，在同一目录运行 `shasum -a 256 -c LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256`。
+助手测试版使用 Apple Development 签名。下载上方的 ZIP 和 SHA-256 校验文件，在同一目录运行 `shasum -a 256 -c LightDesk-Helper-1.9.7-macOS-arm64.zip.sha256`。
 
 1. 解压并将轻控助手移到「应用程序」，打开后点击菜单栏图标。
-2. 点「添加 IP」，填入中继公网 IPv4，点「验证」。与管理员核对公钥后点「信任并切换」。
+2. 点「添加中继」，分别填写公网 IPv4 和端口号（默认 443），或把 `IP:端口` 粘贴到地址栏，点「验证」。与管理员核对公钥后点「信任并切换」。
 3. 打开「允许外网连接」，按提示授予屏幕录制和辅助功能权限。确认助手显示「在线 · 等待连接」。
-4. 选择绑定有效期，默认 1 天，可选永久。iPhone 首页点「扫码绑定」，扫描 Mac 上的二维码。核对两端显示的数字，在 Mac 确认。也可在手机「添加设备 → 外网」添加同一中继并输入绑定口令。
+4. 选择绑定有效期，默认 1 天，可选永久。iPhone 首页点「扫码绑定」，扫描 Mac 上的二维码，自动获取 IP、端口和公钥。核对两端显示的数字，在 Mac 确认。也可在手机「添加设备 → 外网」填写与 Mac 相同的 IP 和端口并输入绑定口令。
 5. 手机切到蜂窝网络，在首页点带「外网」标记的设备试连。Mac 需登录、联网并保持唤醒。到期或更换中继后重新绑定。手机丢失可在助手的「常用手机」中撤销授权。
+
+自定义端口需要 Mac 助手和 iPhone 轻控都升级到 1.9.7 或更高版本。原有 443 绑定可继续使用。即使 IP 相同，改端口后也要重新扫码绑定。
 
 锁屏连接需提前开启 Mac 的「系统设置 → 通用 → 共享 → 屏幕共享」，并允许对应用户访问。请勿将屏幕共享端口直接开放到公网。
 
 </details>
 
 <details>
-<summary><strong>自建中继</strong>　Linux 1.0 发行包与安装说明</summary>
+<summary><strong>自建中继</strong>　Linux 1.1 发行包与安装说明</summary>
 
-[下载 AMD64 与 ARM64 发行包](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256) · [单独下载安装脚本](https://ideamean-star.github.io/LightDesk/install-relay-1.0.sh)
+[下载 AMD64 与 ARM64 发行包](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz.sha256) · [单独下载安装脚本](https://ideamean-star.github.io/LightDesk/install-relay-1.1.sh)
 
-在独立 Linux 服务器的终端粘贴[一键安装命令](https://ideamean-star.github.io/LightDesk/relay.html#install)并回车，按提示填写自己的公网 IPv4。需要 systemd 247 及以上和空闲的 TCP 443 端口。安装脚本会校验发行包并执行预检。请按需配置安全组，升级前备份身份文件。
+在独立 Linux 服务器的终端粘贴[一键安装命令](https://ideamean-star.github.io/LightDesk/relay.html#install)并回车。需要固定公网 IPv4、systemd 247 及以上和一个空闲 TCP 端口。升级前请备份身份文件。
+
+1. **先输入端口号**，直接回车使用提示中的默认值。首次安装默认 **443**，升级默认保留原端口。443 已被占用时可另选空闲端口，例如 `8443`。
+2. 再输入服务器的公网 IPv4。脚本会校验发行包、预检端口并安装服务。
+3. 看到「本机健康检查通过」后，在云安全组和防火墙放行所选 TCP 端口。将终端显示的 `IP:端口` 填入 Mac 助手。
 
 请核对服务返回的公钥。步骤和注意事项见包内 README.md。请勿将私钥、口令、二维码、密码或私人画面提交到公开问题区。
 

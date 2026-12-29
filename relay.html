@@ -14,19 +14,19 @@
 <h1>部署自己的外网中继</h1>
 <p class="lead"><strong>只有外网连接需要中继。</strong>同一局域网请看<a href="lan.html">内网直连教程</a>。已有中继可直接<a href="wan.html">配置轻控助手</a>。以下步骤适用于自建中继的 Linux 服务器。</p>
 
-<section><h2>准备独立服务器</h2><p>需要固定公网 IPv4、空闲的 TCP 443 端口和 systemd 247 或更高版本。建议使用 Ubuntu 22.04 或 24.04，安装 Bash、curl、tar、gzip、iproute2、util-linux 和 coreutils。无需安装 Go、配置域名或申请证书。</p>
-<aside>请为中继选择独立主机。公网 443 已有网站时，脚本会停止。不会改动 Nginx、防火墙或云安全组。中继不设带宽或流量配额，能访问端口的兼容客户端都可以使用它转发自己的会话，请按需限制来源并关注费用。</aside></section>
+<section><h2>准备独立服务器</h2><p>需要固定公网 IPv4、一个空闲的 TCP 端口（1–65535）和 systemd 247 或更高版本。建议使用 Ubuntu 22.04 或 24.04，安装 Bash、curl、tar、gzip、iproute2、util-linux 和 coreutils。无需安装 Go、配置域名或申请证书。</p>
+<aside>请为中继选择独立主机。443 已有网站时，可选择 8443 等其他空闲端口。若所选端口被占用，脚本会在安装前停止。不会改动 Nginx、防火墙或云安全组。中继不设带宽或流量配额，能访问端口的兼容客户端都可以使用它转发自己的会话，请按需限制来源并关注费用。</aside></section>
 <section id="install"><h2>一键安装</h2>
-<p>复制命令，粘贴到 Linux 服务器的终端并回车。按提示输入这台服务器的公网 IPv4，使用普通账户时还需确认 sudo 权限。</p>
+<p>复制命令，粘贴到 Linux 服务器的终端并回车。<strong>先输入端口号，直接回车使用默认值。</strong>首次安装默认 443，升级默认保留原端口。再输入服务器公网 IPv4。使用普通账户时还需确认 sudo 权限。</p>
 <button type="button" class="download" id="copy-command" style="border:0;font:inherit;font-weight:600;cursor:pointer;min-height:48px">复制一键安装命令</button>
 <p role="status" id="copy-status" aria-live="polite">命令会先校验脚本和发行包，再检查端口、安装服务并设置开机启动。</p>
-<p><a href="install-relay-1.0.sh" download>下载独立安装脚本</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz">下载离线包（5.0 MB）</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256">校验文件</a></p>
+<p><a href="install-relay-1.1.sh" download>下载独立安装脚本</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz">下载离线包（5.0 MB）</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz.sha256">校验文件</a></p>
 <noscript>请启用 JavaScript 后复制，或下载独立安装脚本在服务器上用 Bash 运行。</noscript>
 <script>
 (() => {
   const button = document.getElementById('copy-command');
   const status = document.getElementById('copy-status');
-  const command = "(set -e; f=$(mktemp) || exit 1; trap 'rm -f -- \"$f\"' EXIT; curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 --retry 2 'https://ideamean-star.github.io/LightDesk/install-relay-1.0.sh' -o \"$f\" && echo '857139c7fec7854d08820d614bdf2a568af8726571fba158c57a8c5460f25cba  '\"$f\" | sha256sum -c - && bash \"$f\")";
+  const command = "(set -e; f=$(mktemp) || exit 1; trap 'rm -f -- \"$f\"' EXIT; curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 --retry 2 'https://ideamean-star.github.io/LightDesk/install-relay-1.1.sh' -o \"$f\" && echo 'fdd6d6b188c86056d70c5a28e588beb3efff91aeb64aaea86c136abbd3310012  '\"$f\" | sha256sum -c - && bash \"$f\")";
   function fallback() {
     const field = document.createElement('textarea');
     field.value = command;
@@ -54,16 +54,16 @@
       try { copied = fallback(); } catch {}
     }
     button.textContent = copied ? '✓ 已复制' : '重新复制安装命令';
-    status.textContent = copied ? '已复制一条命令。请在服务器终端粘贴并回车，然后输入你的公网 IPv4。' : '浏览器未允许复制。请允许剪贴板访问后重试，或下载下方的独立安装脚本。';
+    status.textContent = copied ? '已复制一条命令。请在服务器终端粘贴并回车，先填端口号（回车用默认值），再填公网 IPv4。' : '浏览器未允许复制。请允许剪贴板访问后重试，或下载下方的独立安装脚本。';
     reset = setTimeout(() => {button.textContent = '复制一键安装命令'}, 3500);
   });
 })();
 </script>
 </section>
 
-<section><h2>连接 Mac 和 iPhone</h2><ol><li>在云安全组和防火墙按需放行 TCP 443。若使用公网地址映射，请映射到本机 TCP 443。请勿开放 Mac 屏幕共享端口。</li><li>安装完成后记录公钥。在轻控助手的「中继地址」点「添加 IP」，输入公网 IPv4，点「验证」。核对公钥与安装结果一致后点「信任并切换」。</li><li>打开「允许外网连接」。在手机首页扫码，核对两端的核对码，在 Mac 确认。用口令时，请在手机上选择相同的中继地址。</li><li>使用蜂窝网络实际连接一次。安装脚本检查本机服务，公网连通性还取决于网络和安全组。</li></ol><a href="wan.html">查看外网配对步骤</a></section>
+<section><h2>连接 Mac 和 iPhone</h2><ol><li>按需在云安全组和防火墙放行所选 TCP 端口。例如输入 8443 就放行 TCP 8443。使用公网地址映射时，公网和本机请使用相同端口。请勿开放 Mac 屏幕共享端口。</li><li>安装完成后记录完整地址和公钥。在轻控助手点「添加中继」，填写公网 IPv4 和端口，或直接粘贴 IP:端口，点「验证」。核对公钥与安装结果一致后点「信任并切换」。</li><li>打开「允许外网连接」。在手机首页扫码，核对两端的核对码，在 Mac 确认。用口令时，请在手机上选择相同的 IP 和端口。自定义端口需要两端都升级至 1.9.7 或更高版本。</li><li>使用蜂窝网络实际连接一次。安装脚本检查本机服务，公网连通性还取决于网络和安全组。</li></ol><a href="wan.html">查看外网配对步骤</a></section>
 <section><h2>检查和维护</h2>
-<p>安装结束后，终端会显示健康检查结果和中继公钥。请保管好服务器上的私钥。升级前备份原有身份文件，使用相同公网 IP 重新运行安装命令。服务重启时会短暂中断会话。离线安装和维护步骤请看发行包内的说明。</p></section>
+<p>安装结束后，终端会显示健康检查结果和中继公钥。请保管好服务器上的私钥。升级前备份原有身份文件，使用相同公网 IP 重新运行安装命令。改端口后请同步调整放行规则，在 Mac 添加新地址并重新扫码绑定。服务重启时会短暂中断会话。离线安装和维护步骤请看发行包内的说明。</p></section>
 </main>
 <footer>轻控开发者　·　<a href="mailto:278686956@qq.com">278686956@qq.com</a><br>请勿发送密码、配对码或含私人信息的屏幕截图。</footer>
 </body></html>

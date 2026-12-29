@@ -16,21 +16,21 @@
 
 <div class="jump"><a href="guide.html">← 选择连接方式</a><a href="#pair">绑定手机</a><a href="#lock">锁屏连接</a><a href="#use">手势与键盘</a></div>
 <section><h2>1　准备一个可信中继</h2><p>公开版没有默认中继地址。请根据自己的情况选择一种方式。</p>
-<ul><li><strong>已有中继</strong>　向管理员索取公网 IPv4 和公钥，直接进行下一步，无需重复部署。</li>
-<li><strong>自己搭建</strong>　在独立 Linux 服务器上<a href="relay.html">一键安装中继</a>，记下服务器公网 IPv4 和安装结束时显示的公钥。</li></ul></section>
+<ul><li><strong>已有中继</strong>　向管理员索取公网 IPv4、端口号和公钥，直接进行下一步，无需重复部署。</li>
+<li><strong>自己搭建</strong>　在独立 Linux 服务器上<a href="relay.html">一键安装中继</a>，记下安装结束时显示的 IP、端口号和公钥。</li></ul></section>
 <section><h2>2　在 Mac 安装轻控助手</h2>
-<a class="download" href="https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip">下载轻控助手 1.9.4 · Mac</a>
-<p>需要 Apple 芯片和 macOS 14 及以上版本。此测试版使用开发签名，未经 Apple 公证，部分 Mac 可能无法打开。可<a href="https://github.com/ideamean-star/LightDesk/releases/download/v1.9.4/LightDesk-Helper-1.9.4-macOS-arm64.zip.sha256">下载 SHA-256 文件</a>。</p>
-<ol><li>解压 ZIP，将「轻控助手」拖到「应用程序」并打开。点击菜单栏的屏幕图标，选择「添加 IP」，输入中继的公网 IPv4，点「验证」。逐字比对公钥，一致后点「信任并切换」，再打开「允许外网连接」。</li>
+<a class="download" href="https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip">下载轻控助手 1.9.7 · Mac</a>
+<p>需要 Apple 芯片和 macOS 14 及以上版本。此测试版使用开发签名，未经 Apple 公证，部分 Mac 可能无法打开。可<a href="https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip.sha256">下载 SHA-256 文件</a>。</p>
+<ol><li>解压 ZIP，将「轻控助手」拖到「应用程序」并打开。点击菜单栏的屏幕图标，选择「添加中继」，分别输入公网 IPv4 和端口号（默认 443），也可将完整的 IP:端口 粘贴到地址栏。点「验证」。逐字比对公钥，一致后点「信任并切换」，再打开「允许外网连接」。</li>
 <li>在「系统设置 → 隐私与安全性」中允许助手录制屏幕和使用辅助功能。按系统提示重新打开助手，确认菜单显示「在线 · 等待连接」。</li>
 </ol></section>
 <section id="pair"><h2>3　在 Mac 授权 iPhone</h2><ol><li>选择绑定有效期，默认 1 天，也可选 7 天、30 天或永久。保持菜单打开，iPhone 首页点「扫码绑定」，扫描 Mac 显示的二维码。</li>
 <li>比较两端的 6 位核对码。确认是你发起、两边一致后，在 Mac 上完成身份验证。成功后首页会显示带「外网」标记的设备。</li>
 </ol>
-<aside>二维码约每 2 分钟轮换。绑定期限从授权成功开始计算，重新连接不会延长有效期。到期需重新绑定。切换中继也需要重新绑定。</aside>
+<aside>二维码约每 2 分钟轮换。绑定期限从授权成功开始计算，重新连接不会延长有效期。到期需重新绑定。更换 IP 或端口后，需要在 Mac 添加新地址并重新扫码。原有 443 绑定继续有效。</aside>
 <h3>不方便扫码时</h3>
 <p>在 Mac 选择「绑定口令」或「临时口令」。手机点「添加设备 → 外网」，选相同中继，输入口令。长期绑定点「记住并连接」，临时使用点「临时连接」。两种方式都要在 Mac 核对请求。临时口令为 6 位大写字母和数字，10 分钟内有效，不保存设备。</p>
-<p>扫码时，手机会识别中继地址。使用口令时，可在「外网连接 → 中继地址 → 添加中继 IP」手动添加同一个中继并核对公钥。</p></section>
+<p>扫码时，手机会自动识别中继 IP、端口和公钥。用口令时，点「外网连接 → 中继地址 → 添加中继」，填写与 Mac 相同的 IP 和端口，点「验证中继」，核对公钥后点「信任并使用」。自定义端口需要 Mac 助手和 iPhone 轻控均为 1.9.7 或更高版本。</p></section>
 <section><h2>4　切换到蜂窝网络试连</h2>
 <p>在 iPhone 上关闭 Wi-Fi，打开蜂窝网络。点轻控首页带「外网」标记的设备，按提示确认身份。看到 Mac 桌面后，再点「×」断开。出门后按相同步骤连接即可。</p>
 <aside>请保持 Mac 已登录、联网且唤醒，助手保持在线。手机切到后台时外网连接会断开。视频和快速滚动会增加流量。手机丢失时请在助手的「常用手机」中撤销授权。</aside></section>
