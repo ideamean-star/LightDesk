@@ -28,16 +28,8 @@
 
 [Linux AMD64 与 ARM64 发行包](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz) · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256)
 
-在有固定公网 IPv4 的独立 Linux 服务器上运行。支持 systemd 247 及以上，需空闲 TCP 443。请在云安全组中按需开放该端口。命令先核验下载文件，预检通过后安装。升级前请先备份 /etc/lightdesk-relay。
+[**复制一键安装命令 →**](https://ideamean-star.github.io/LightDesk/relay.html#install) · [单独下载安装脚本](https://ideamean-star.github.io/LightDesk/install-relay-1.0.sh)
 
-```bash
-pkg=lightdesk-relay-1.0-linux.tar.gz
-curl -fL --proto '=https' -o "$pkg" "https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/$pkg" &&
-echo 'a851c355e83cbf0a13a09b1177d890fa4b0f925a167b923b9a0dff5bd5189b8d  lightdesk-relay-1.0-linux.tar.gz' | sha256sum -c - &&
-tar -xzf "$pkg" && cd lightdesk-relay &&
-read -r -p '本机公网 IPv4 ' IP &&
-sudo bash install.sh --check "$IP" &&
-sudo bash install.sh "$IP"
-```
+在独立 Linux 服务器的终端粘贴命令并回车，按提示填写自己的公网 IPv4。需要 systemd 247 及以上和空闲的 TCP 443 端口。安装脚本会校验发行包并执行预检。请按需配置安全组，升级前备份身份文件。
 
 请核对服务返回的公钥。步骤和注意事项见包内 README.md。请勿将私钥、口令、二维码、密码或私人画面提交到公开问题区。

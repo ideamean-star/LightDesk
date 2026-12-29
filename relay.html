@@ -14,26 +14,56 @@
 <h1>部署自己的外网中继</h1>
 <p class="lead">轻控中继独立版 1.0　·　Linux AMD64 与 ARM64　·　免服务授权码</p>
 
-<section><h2>准备独立服务器</h2><p>需要固定公网 IPv4、空闲的 TCP 443 端口和 systemd 247 或更高版本。建议使用 Ubuntu 22.04 或 24.04，安装 Bash、curl、iproute2、util-linux 和 coreutils。无需安装 Go、配置域名或申请证书。</p>
+<section><h2>准备独立服务器</h2><p>需要固定公网 IPv4、空闲的 TCP 443 端口和 systemd 247 或更高版本。建议使用 Ubuntu 22.04 或 24.04，安装 Bash、curl、tar、gzip、iproute2、util-linux 和 coreutils。无需安装 Go、配置域名或申请证书。</p>
 <aside>请为中继选择独立主机。公网 443 已有网站时，脚本会停止。不会改动 Nginx、防火墙或云安全组。中继不设带宽或流量配额，能访问端口的兼容客户端都可以使用它转发自己的会话，请按需限制来源并关注费用。</aside></section>
-<section><h2>一键安装</h2>
-<a class="download" href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz" download>下载 Linux 发行包 · 5.0 MB</a>
-<p>把压缩包复制到服务器，在文件所在目录执行以下命令，按提示输入本机公网 IPv4。预检通过后最后一行自动选择处理器架构、生成专用密钥、配置开机自启并检查服务。</p>
-<pre><code>echo 'a851c355e83cbf0a13a09b1177d890fa4b0f925a167b923b9a0dff5bd5189b8d  lightdesk-relay-1.0-linux.tar.gz' | sha256sum -c - &amp;&amp;
-tar -xzf lightdesk-relay-1.0-linux.tar.gz &amp;&amp;
-cd lightdesk-relay &amp;&amp;
-sha256sum -c SHA256SUMS &amp;&amp;
-read -r -p '本机公网 IPv4 ' IP &amp;&amp;
-sudo bash install.sh --check "$IP" &amp;&amp;
-sudo bash install.sh "$IP"</code></pre>
-<p>请在云安全组和防火墙按需放行 TCP 443。若使用公网地址映射，请映射到本机 TCP 443。请勿开放 Mac 屏幕共享端口。<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256">下载校验文件</a></p></section>
-<section><h2>连接 Mac 和 iPhone</h2><ol><li>安装完成后记录公钥。在轻控助手的「中继地址」点「添加 IP」，输入公网 IPv4，确认与安装结果一致再保存。</li><li>打开「允许外网连接」。在手机首页扫码，核对两端的核对码，在 Mac 确认。用口令时，请在手机上选择相同的中继地址。</li><li>使用蜂窝网络实际连接一次。安装脚本检查本机服务，公网连通性还取决于网络和安全组。</li></ol><a href="guide.html#wan">查看外网配对步骤</a></section>
+<section id="install"><h2>一键安装</h2>
+<p>复制命令，粘贴到 Linux 服务器的终端并回车。按提示输入这台服务器的公网 IPv4，使用普通账户时还需确认 sudo 权限。</p>
+<button type="button" class="download" id="copy-command" style="border:0;font:inherit;font-weight:600;cursor:pointer;min-height:48px">复制一键安装命令</button>
+<p role="status" id="copy-status" aria-live="polite">命令会先校验脚本和发行包，再检查端口、安装服务并设置开机启动。</p>
+<p><a href="install-relay-1.0.sh" download>下载独立安装脚本</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz">下载离线包（5.0 MB）</a>　·　<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256">校验文件</a></p>
+<noscript>请启用 JavaScript 后复制，或下载独立安装脚本在服务器上用 Bash 运行。</noscript>
+<script>
+(() => {
+  const button = document.getElementById('copy-command');
+  const status = document.getElementById('copy-status');
+  const command = "(set -e; f=$(mktemp) || exit 1; trap 'rm -f -- \"$f\"' EXIT; curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 --retry 2 'https://ideamean-star.github.io/LightDesk/install-relay-1.0.sh' -o \"$f\" && echo '857139c7fec7854d08820d614bdf2a568af8726571fba158c57a8c5460f25cba  '\"$f\" | sha256sum -c - && bash \"$f\")";
+  function fallback() {
+    const field = document.createElement('textarea');
+    field.value = command;
+    field.readOnly = true;
+    field.setAttribute('aria-hidden','true');
+    field.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.append(field);
+    try {
+      field.select();
+      field.setSelectionRange(0,command.length);
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      button.focus({preventScroll:true});
+    }
+  }
+  let reset;
+  button.addEventListener('click', async () => {
+    clearTimeout(reset);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(command);
+      copied = true;
+    } catch {
+      try { copied = fallback(); } catch {}
+    }
+    button.textContent = copied ? '✓ 已复制' : '重新复制安装命令';
+    status.textContent = copied ? '已复制一条命令。请在服务器终端粘贴并回车，然后输入你的公网 IPv4。' : '浏览器未允许复制。请允许剪贴板访问后重试，或下载下方的独立安装脚本。';
+    reset = setTimeout(() => {button.textContent = '复制一键安装命令'}, 3500);
+  });
+})();
+</script>
+</section>
+
+<section><h2>连接 Mac 和 iPhone</h2><ol><li>在云安全组和防火墙按需放行 TCP 443。若使用公网地址映射，请映射到本机 TCP 443。请勿开放 Mac 屏幕共享端口。</li><li>安装完成后记录公钥。在轻控助手的「中继地址」点「添加 IP」，输入公网 IPv4，点「验证」。核对公钥与安装结果一致后点「信任并切换」。</li><li>打开「允许外网连接」。在手机首页扫码，核对两端的核对码，在 Mac 确认。用口令时，请在手机上选择相同的中继地址。</li><li>使用蜂窝网络实际连接一次。安装脚本检查本机服务，公网连通性还取决于网络和安全组。</li></ol><a href="guide.html#wan">查看外网配对步骤</a></section>
 <section><h2>检查和维护</h2>
-<pre><code>sudo systemctl status lightdesk-relay
-sudo journalctl -u lightdesk-relay -n 50 --no-pager
-sudo cat /etc/lightdesk-relay/relay.pub
-curl --noproxy '*' -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:443/healthz</code></pre>
-<p>最后一条在服务器本机应返回 204。独立版没有管理网页。请保管好 /etc/lightdesk-relay 里的身份文件，绝不公开 relay.key。升级时用同一公网 IP 运行新包内的安装脚本，重启会短暂中断会话。暂停服务可执行 <code>sudo systemctl stop lightdesk-relay</code>。更多操作见发行包 README。</p></section>
+<p>安装结束后，终端会显示健康检查结果和中继公钥。请保管好服务器上的私钥。升级前备份原有身份文件，使用相同公网 IP 重新运行安装命令。服务重启时会短暂中断会话。离线安装和维护步骤请看发行包内的说明。</p></section>
 </main>
 <footer>轻控开发者　·　<a href="mailto:278686956@qq.com">278686956@qq.com</a><br>请勿发送密码、配对码或含私人信息的屏幕截图。</footer>
 </body></html>
