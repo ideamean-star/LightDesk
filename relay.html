@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>部署自己的外网中继 · 轻控</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><nav aria-label="主要导航"><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#235ce5"/><g fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5.5" y="7" width="21" height="14" rx="2"/><path d="M10 25h8M14 21v4"/><path d="m17 14 10 6-4 .7 2.1 4-2.5 1.2-2-4-2.6 2Z" fill="#235ce5"/></g></svg>轻控</strong><a href="index.html">首页</a><a href="guide.html">使用教程</a><a href="relay.html" aria-current="page">中继部署</a><a href="support.html">技术支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a></nav></header>
+<main>
+<div class="kicker">轻控　/　中继部署</div>
+<h1>部署自己的外网中继</h1>
+<p class="lead">轻控中继独立版 1.0　·　Linux AMD64 与 ARM64　·　免服务授权码</p>
+
+<section><h2>准备独立服务器</h2><p>需要固定公网 IPv4、空闲的 TCP 443 端口和 systemd 247 或更高版本。建议使用 Ubuntu 22.04 或 24.04，安装 Bash、curl、iproute2、util-linux 和 coreutils。无需安装 Go、配置域名或申请证书。</p>
+<aside>请为中继选择独立主机。公网 443 已有网站时，脚本会停止。不会改动 Nginx、防火墙或云安全组。中继不设带宽或流量配额，能访问端口的兼容客户端都可以使用它转发自己的会话，请按需限制来源并关注费用。</aside></section>
+<section><h2>一键安装</h2>
+<a class="download" href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz" download>下载 Linux 发行包 · 5.0 MB</a>
+<p>把压缩包复制到服务器，在文件所在目录执行以下命令，按提示输入本机公网 IPv4。预检通过后最后一行自动选择处理器架构、生成专用密钥、配置开机自启并检查服务。</p>
+<pre><code>echo 'a851c355e83cbf0a13a09b1177d890fa4b0f925a167b923b9a0dff5bd5189b8d  lightdesk-relay-1.0-linux.tar.gz' | sha256sum -c - &amp;&amp;
+tar -xzf lightdesk-relay-1.0-linux.tar.gz &amp;&amp;
+cd lightdesk-relay &amp;&amp;
+sha256sum -c SHA256SUMS &amp;&amp;
+read -r -p '本机公网 IPv4 ' IP &amp;&amp;
+sudo bash install.sh --check "$IP" &amp;&amp;
+sudo bash install.sh "$IP"</code></pre>
+<p>请在云安全组和防火墙按需放行 TCP 443。若使用公网地址映射，请映射到本机 TCP 443。请勿开放 Mac 屏幕共享端口。<a href="https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.0.0/lightdesk-relay-1.0-linux.tar.gz.sha256">下载校验文件</a></p></section>
+<section><h2>连接 Mac 和 iPhone</h2><ol><li>安装完成后记录公钥。在轻控助手的「中继地址」点「添加 IP」，输入公网 IPv4，确认与安装结果一致再保存。</li><li>打开「允许外网连接」。在手机首页扫码，核对两端的核对码，在 Mac 确认。用口令时，请在手机上选择相同的中继地址。</li><li>使用蜂窝网络实际连接一次。安装脚本检查本机服务，公网连通性还取决于网络和安全组。</li></ol><a href="guide.html#wan">查看外网配对步骤</a></section>
+<section><h2>检查和维护</h2>
+<pre><code>sudo systemctl status lightdesk-relay
+sudo journalctl -u lightdesk-relay -n 50 --no-pager
+sudo cat /etc/lightdesk-relay/relay.pub
+curl --noproxy '*' -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:443/healthz</code></pre>
+<p>最后一条在服务器本机应返回 204。独立版没有管理网页。请保管好 /etc/lightdesk-relay 里的身份文件，绝不公开 relay.key。升级时用同一公网 IP 运行新包内的安装脚本，重启会短暂中断会话。暂停服务可执行 <code>sudo systemctl stop lightdesk-relay</code>。更多操作见发行包 README。</p></section>
+</main>
+<footer>轻控开发者　·　<a href="mailto:278686956@qq.com">278686956@qq.com</a><br>请勿发送密码、配对码或含私人信息的屏幕截图。</footer>
+</body></html>
