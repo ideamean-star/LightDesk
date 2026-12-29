@@ -16,14 +16,19 @@
 </p>
 
 <p align="center">
-  <a href="https://ideamean-star.github.io/LightDesk/guide.html">连接指南</a> · <a href="https://ideamean-star.github.io/LightDesk/wan.html#lock">锁屏连接</a> · <a href="https://ideamean-star.github.io/LightDesk/support.html">常见问题</a>
+  <a href="https://ideamean-star.github.io/LightDesk/guide.html">连接指南</a> · <a href="https://ideamean-star.github.io/LightDesk/wan.html#lock">锁屏连接</a> · <a href="https://ideamean-star.github.io/LightDesk/support.html">常见问题</a> · <a href="#support-author">支持作者</a>
 </p>
 
 ### 下载与设置
 
-**[Mac 助手 1.9.7 ↓](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip)** · [SHA-256](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip.sha256) · [部署中继 →](https://ideamean-star.github.io/LightDesk/relay.html#install)
+只在同一 Wi-Fi 下连接时，打开 Mac 自带的「屏幕共享」就能用，下面两个包都不用下载。
 
-仅外网需要助手和中继，已有可信中继可直接添加。助手适用于 Apple 芯片、macOS 14 及以上版本。测试版使用开发签名，尚未通过 Apple 公证，macOS 可能阻止打开。
+| 下载 | 安装位置与用途 |
+| --- | --- |
+| [轻控助手 1.9.7](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip) · [校验文件](https://github.com/ideamean-star/LightDesk/releases/download/v1.9.7/LightDesk-Helper-1.9.7-macOS-arm64.zip.sha256) | 装在**要远程操作的 Mac** 上。它在菜单栏生成配对二维码，让你确认 iPhone 的访问请求、共享桌面，随时断开连接。 |
+| [轻控中继 1.1.0](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz) · [校验文件](https://github.com/ideamean-star/LightDesk/releases/download/relay-v1.1.0/lightdesk-relay-1.1-linux.tar.gz.sha256) | 仅自建中继时装在**公网 Linux 服务器**上。它在 iPhone 和 Mac 不同网络时转发加密数据。已有可信中继可直接填 IP 和端口。[一键安装 →](https://ideamean-star.github.io/LightDesk/relay.html#install) |
+
+助手适用于 Apple 芯片、macOS 14 及以上版本。测试版使用开发签名，尚未通过 Apple 公证，macOS 可能阻止打开。
 
 <details>
 <summary><strong>内网直连</strong>　三步连上 Mac</summary>
@@ -69,6 +74,16 @@
 请核对服务返回的公钥。步骤和注意事项见包内 README.md。请勿将私钥、口令、二维码、密码或私人画面提交到公开问题区。
 
 </details>
+
+---
+
+<a name="support-author"></a>
+<p align="center">
+  <strong>打赏支持作者</strong><br>
+  如果轻控帮到了你，欢迎请我喝杯咖啡。谢谢你的支持！<br>
+  <a href="support-wechat.png"><img src="support-wechat.png" width="196" alt="微信扫一扫，打赏支持轻控作者"></a><br>
+  <sub>用微信扫一扫，或点开图片保存后从微信「扫一扫 → 相册」选择。请核对收款方，金额随意。<br>打赏完全自愿，所有功能均可正常使用。</sub>
+</p>
 
 ---
 
